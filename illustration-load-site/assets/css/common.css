@@ -1,0 +1,125 @@
+@charset "utf-8";
+
+
+/*reset css*/
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+/*色の関数*/
+
+:root {
+
+  --main-background-color: rgb(155, 155, 155);
+  --sidebar-background-color: rgb(71, 71, 71);
+  --gallery-background-color: rgba(240, 240, 240, 0.513);
+
+  --main-text-color: #333;
+  --revers-text-color: rgba(255, 255, 255, 0.791);
+
+}
+
+/*全体のcss*/
+
+body {
+  background-color: var(--main-background-color);
+  color: var(--main-text-color);
+  font-family: "HiraMinProN-W6";
+
+  padding: 0;
+  margin: 0;
+}
+
+#gallery p.title {
+  font-family: "Arial unicode ms";
+}
+
+
+
+.container {
+  display: flex;
+  min-height: 100vh; /* 画面の高さ分確保 */
+  overflow-x: hidden;
+  flex-wrap: nowrap; /* 横並び維持 */
+}
+
+
+.element {
+    overflow-x: hidden;
+}
+
+/* サイドバーの幅をmin/maxで調整 */
+.sidebar {
+  flex: 0 1 220px; /* 幅の基準は220px、縮小はするが成長しない */
+  min-width: 150px; /* これ以下にはならない */
+  max-width: 280px; /* これ以上にはならない */
+  background-color: var(--sidebar-background-color);
+  padding: 20px;
+  box-sizing: border-box;
+  border-right: 2px solid var(--border-color);
+}
+
+
+
+/* メインコンテンツは残り幅を使う */
+.main-content {
+  flex: 1 1 auto;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+
+
+/* メディアクエリでflex-wrap解除 */
+@media screen and (max-width: 600px) {
+  .container {
+    flex-wrap: nowrap !important; /* 横並びを強制維持 */
+  }
+
+  .sidebar {
+    flex: 0 1 220px; /* 固定幅ベースで縮小可能 */
+    max-width: 280px;
+    min-width: 100px; /* 小さくなりすぎ防止 */
+    border-bottom: none;
+    border-right: 2px solid var(--border-color);
+  }
+
+  .main-content {
+    flex: 1 1 auto;
+    padding: 15px;
+  }
+}
+
+.sidebar h2 {
+  background: var(--main-background-color);
+  border-radius: 70px;
+  padding-block: 3vh;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.686);
+  border: 1px solid var(--main-text-color);
+  font-size: 2vw;
+  margin-bottom: 30vh;
+}
+
+#searchInput {
+  height: 2vw;
+  width: 30vw;
+  font-size: 1vw;
+  border: 1px solid var(--main-text-color);
+  margin-bottom: 100px;
+  margin-left: 40px;
+}
+
+
+.sidebar button {
+    padding: 10px;
+    padding-inline: 2vw;
+    margin-top: 3vw;
+    margin-inline: 2.1vw;
+    font-size: 1vw;
+    background: var(--revers-text-color);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.608);
+}

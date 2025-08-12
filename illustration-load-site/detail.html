@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Freeアイコン無料ダウンロード.イラストダウンロード</title>
+  <link rel="stylesheet" href="assets/css/detail.css" />
+  <link rel="stylesheet" href="assets/css/common.css">
+</head>
+<body>
+
+  <div class="container">
+    <aside class="sidebar">
+      <h2>　FreeIcon</h2>
+      <button onclick="location.href='terms-of-use.html'">利用条件</button>
+      <button onclick="location.href='image-detail.html'">画像詳細</button>
+
+    </aside>
+    <main class="main-content">
+
+
+  <h1 id="title">詳細ページ</h1>
+  <img id="image" src="" alt="" style="max-width: 90%; height: auto; display: block; margin: 0 auto 20px;" />
+  <p class="download-button"><a id="download" href="" download>ダウンロード</a></p>
+  <p class="return-button"><a href="index.html">← ホームに戻る</a></p>
+
+    </main>
+  </div>
+
+  <script type="module">
+    import { images } from './data.js';
+
+    const params = new URLSearchParams(location.search);
+    const id = Number(params.get('id'));
+    const img = images.find(i => i.id === id);
+
+    if (!img) {
+      document.body.innerHTML = '<p>画像が見つかりません。</p><p><a href="index.html">戻る</a></p>';
+    } else {
+      document.getElementById('title').textContent = img.title;
+      const imageEl = document.getElementById('image');
+      imageEl.src = img.src;
+      imageEl.alt = img.title;
+
+      const downloadLink = document.getElementById('download');
+      downloadLink.href = img.src;
+      downloadLink.download = img.title;
+    }
+  </script>
+</body>
+</html>

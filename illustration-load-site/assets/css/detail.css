@@ -1,0 +1,31 @@
+.container h1 {
+    background: var(--sidebar-background-color);
+    color: var(--revers-text-color);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.78);
+    font-size: 3vw;
+    margin-bottom: 100px;
+}
+
+.container img {
+    background: var(--revers-text-color);
+    border-radius: 20px;
+    border: 1px solid var(--main-text-color);
+    box-shadow: 0 0 20px;
+}
+
+.download-button {
+    background: rgba(0, 0, 0, 0);
+    padding: 0.8vw;
+    font-size: 1.6vw;
+    width: 12vw;
+    border-radius: 10px;
+    box-shadow: 0 0 20px;
+    margin-left: 34.5vw;
+    margin-top: 80px;
+}
+
+a {
+    color: var(--main-text-color);
+}

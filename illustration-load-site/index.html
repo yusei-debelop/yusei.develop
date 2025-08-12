@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Freeアイコン無料ダウンロード「商用利用可能!」たくさんの種類のアイコンが取り揃えてあり、全て無料でダウンロードできます！</title>
+  <link rel="stylesheet" href="assets/css/common.css">
+  <link rel="stylesheet" href="assets/css/index.css">
+</head>
+<body>
+
+  <div class="container">
+    <aside class="sidebar">
+      <h2>　FreeIcon</h2>
+      <button onclick="location.href='terms-of-use.html'">利用条件</button>
+      <button onclick="location.href='image-detail.html'">画像詳細</button>
+
+    </aside>
+    <main class="main-content">
+
+        <h1> Freeアイコン  無料ダウンロード</h1>
+
+  
+  <section class="category-button">
+  <!-- 絞り込みボタン（categoryで） -->
+  <div id="filterButtons">
+    <button data-category="all">　全て　</button>
+    <button data-category="plant">　植物　</button>
+    <button data-category="shape">　図形　</button>
+    <button data-category="food">食べもの</button>
+    <button data-category="icon">アイコン</button>
+    <button data-category="machine">　機械　</button>
+    <button data-category="biluding">　建物　</button>
+    <button data-category=""></button>
+    <button data-category=""></button>
+    <button data-category="0">その他</button>
+
+    <!-- 必要に応じて増やす -->
+  </div>
+  </section>
+
+  <input type="text" id="searchInput" placeholder="検索ワードを入力" />
+
+  <div id="gallery"></div>
+
+    </main>
+  </div>
+
+  <script type="module">
+    import { images } from './data.js';
+
+    const gallery = document.getElementById('gallery');
+    const searchInput = document.getElementById('searchInput');
+    const filterButtons = document.getElementById('filterButtons');
+
+    let currentCategory = 'all';
+
+    function render(filterText = '', category = 'all') {
+      gallery.innerHTML = '';
+
+      let filtered = images;
+
+      // category絞り込み
+      if (category !== 'all') {
+        filtered = filtered.filter(img => img.category === category);
+      }
+
+      // タイトル検索絞り込み
+      if (filterText) {
+        filtered = filtered.filter(img => img.title.includes(filterText));
+      }
+
+      filtered.forEach(img => {
+        const a = document.createElement('a');
+        a.href = `detail.html?id=${img.id}`;
+
+        const imgEl = document.createElement('img');
+        imgEl.src = img.src;
+        imgEl.alt = img.title;
+
+        const p = document.createElement('p');
+        p.className = 'title';
+        p.textContent = img.title;
+
+        a.appendChild(imgEl);
+        a.appendChild(p);
+        gallery.appendChild(a);
+      });
+    }
+
+    searchInput.addEventListener('input', () => {
+      render(searchInput.value.trim(), currentCategory);
+    });
+
+    filterButtons.addEventListener('click', (e) => {
+      if (e.target.tagName === 'BUTTON') {
+        currentCategory = e.target.dataset.category;
+        render(searchInput.value.trim(), currentCategory);
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

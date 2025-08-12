@@ -1,0 +1,68 @@
+
+/*タイトル*/
+
+.container h1 {
+    background: var(--sidebar-background-color);
+    color: var(--revers-text-color);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.78);
+    font-size: 3vw;
+}
+
+/*絞り込みボタン*/
+
+.category-button button {
+    padding: 10px;
+    padding-inline: 2vw;
+    margin-block: 3vw;;
+    font-size: 1vw;
+    background: var(--revers-text-color);
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.608);
+}
+
+
+
+#gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 横に4列 */
+  gap: 10px; /* アイテム間の隙間 */
+  max-width: 960px;
+  margin: auto;
+}
+
+/*写真の背景やテキストの色など*/
+
+#gallery a {
+  display: block;
+  border: 1px solid var(--sidebar-background-color);
+  padding: 8px;
+  box-sizing: border-box;
+  text-align: center;
+  text-decoration: none;
+  color: var(--main-text-color);
+  border-radius: 20px;
+  transition: box-shadow 0.3s ease;
+  background: var(--gallery-background-color);
+}
+
+/*写真の影*/
+
+#gallery a:hover {
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.549);
+}
+
+#gallery img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  display: block;
+}
+
+#gallery p {
+  margin-top: 8px;
+  font-weight: bold;
+  font-size: 1.1vw;
+}
+
+
